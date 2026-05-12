@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>电商带货工具导航｜选品·卖点·详情页·投放素材</title>
+  <meta name="description" content="国内电商带货工具导航：选品、卖点提炼、详情页文案、投放素材一站式入口。支持分类、搜索、收藏、最近使用、推荐与提示词模板；纯前端单页可直接部署。" />
+  <meta property="og:title" content="电商带货工具导航" />
+  <meta property="og:description" content="选品、卖点提炼、详情页文案、投放素材一站式入口。支持分类、搜索、收藏、最近使用、推荐与提示词模板。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg:#fff7ed;
+      --paper:#ffffff;
+      --paper2:#fffaf4;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:rgba(31,41,55,.12);
+      --shadow: 0 14px 40px rgba(31,41,55,.10);
+      --shadow2: 0 22px 70px rgba(31,41,55,.14);
+      --radius: 18px;
+      --hot:#f97316;
+      --hot2:#ef4444;
+      --blue:#2563eb;
+      --teal:#14b8a6;
+      --violet:#7c3aed;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height:1.55;
+      background:
+        radial-gradient(940px 520px at 12% 0%, rgba(249,115,22,.22), transparent 60%),
+        radial-gradient(760px 420px at 88% 8%, rgba(37,99,235,.12), transparent 60%),
+        radial-gradient(700px 520px at 46% 100%, rgba(20,184,166,.10), transparent 62%),
+        linear-gradient(180deg, var(--paper2), var(--bg));
+    }
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+    .container{max-width:1220px;margin:0 auto;padding:14px}
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,247,237,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width:1220px;
+      margin:0 auto;
+      padding: 12px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;min-width: 300px}
+    .logo{
+      width:38px;height:38px;border-radius:16px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.46), transparent 60%),
+        linear-gradient(135deg, rgba(249,115,22,1), rgba(239,68,68,.88));
+      box-shadow: 0 18px 40px rgba(249,115,22,.22);
+    }
+    .brand-text{display:flex;flex-direction:column;line-height:1.1}
+    .brand-title{font-weight:980;letter-spacing:.2px}
+    .brand-sub{margin-top:2px;color: var(--muted);font-size:12px}
+    .nav{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      justify-content:center;flex:1;min-width:0;
+    }
+    .nav a{
+      font-size:12.5px;
+      color: rgba(31,41,55,.78);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.72);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .nav a:hover{transform: translateY(-1px); border-color: rgba(249,115,22,.28); background: rgba(255,255,255,.88)}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.72);
+      color: rgba(31,41,55,.92);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(249,115,22,.26); background: rgba(255,255,255,.90)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(249,115,22,1), rgba(239,68,68,.95));
+      border-color: rgba(249,115,22,.30);
+      color:#fff;
+      font-weight: 850;
+    }
+    .btn.ghost{background:transparent}
+
+    .hero{
+      margin-top: 12px;
+      border-radius: 24px;
+      border: 1px solid rgba(31,41,55,.12);
+      background:
+        radial-gradient(860px 380px at 14% 10%, rgba(249,115,22,.34), transparent 60%),
+        radial-gradient(760px 360px at 86% 14%, rgba(37,99,235,.18), transparent 60%),
+        radial-gradient(620px 360px at 40% 92%, rgba(20,184,166,.12), transparent 62%),
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .hero-inner{padding: 14px 14px 16px;max-width: 1040px;margin:0 auto;text-align:center}
+    .hero-title{margin:0;font-size:22px;font-weight:980;letter-spacing:.2px}
+    .hero-sub{margin:8px 0 0;color: rgba(31,41,55,.72);font-size:12.5px;line-height:1.7}
+    .searchbar{
+      margin: 12px auto 0;
+      display:flex;align-items:center;gap:10px;
+      width: min(860px, 100%);
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.90);
+      border: 1px solid rgba(31,41,55,.12);
+      box-shadow: 0 18px 60px rgba(31,41,55,.12);
+    }
+    .searchbar svg{opacity:.92;color: rgba(31,41,55,.78)}
+    .searchbar input{
+      flex:1;border:0;outline:0;background:transparent;
+      color: rgba(31,41,55,.92);
+      font-size: 14px;
+    }
+    .searchbar input::placeholder{color: rgba(107,114,128,.86)}
+    .statrow{
+      margin: 12px auto 0;
+      width: min(980px, 100%);
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.74);
+      color: rgba(31,41,55,.78);
+      font-size:12px;
+      user-select:none;
+    }
+    .chip b{color: rgba(31,41,55,.92)}
+    .chip i{font-style:normal;color: rgba(239,68,68,.96)}
+    .quicklinks{margin: 10px auto 0;width: min(980px, 100%);display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .quicklinks a{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(31,41,55,.12);
+      color: rgba(31,41,55,.78);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .quicklinks a:hover{transform: translateY(-1px); border-color: rgba(20,184,166,.22); background: rgba(255,255,255,.92)}
+    .quick-tools{
+      margin: 12px auto 0;
+      width: min(980px, 100%);
+      display:grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap:10px;
+    }
+    .quick-tool{
+      border: 1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.84);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height: 74px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .quick-tool:hover{transform: translateY(-2px); border-color: rgba(249,115,22,.22); box-shadow: 0 14px 30px rgba(31,41,55,.10)}
+    .qt-ico{
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(37,99,235,.10));
+      color: rgba(154,52,18,.98);
+      overflow:hidden;
+    }
+    .qt-name{font-size:12px; color: rgba(31,41,55,.82); text-align:center; line-height:1.2}
+
+    .panel{
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(31,41,55,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel.pad{padding:14px}
+    .anchor{scroll-margin-top: 92px}
+    .recommend{margin-top: 12px;border-radius: 22px;overflow:hidden}
+    .recommend-head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(31,41,55,.10);
+      background: rgba(255,255,255,.92);
+      color: rgba(31,41,55,.80);
+      font-size:12.5px;
+    }
+    .recommend-left{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .recommend-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .seg{
+      padding:6px 10px;border-radius:999px;border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.76);color: rgba(31,41,55,.78);
+      font-size:12px;cursor:pointer;user-select:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .seg:hover{transform: translateY(-1px); border-color: rgba(249,115,22,.22)}
+    .seg.active{background: rgba(249,115,22,.14); border-color: rgba(249,115,22,.22); color: rgba(154,52,18,.98)}
+    .recommend-desc{font-size:12px;color: rgba(31,41,55,.70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .recommend-body{padding: 10px 12px 12px;background: rgba(255,255,255,.84)}
+    .rec-grid{display:grid;grid-template-columns: repeat(4, minmax(0, 1fr));gap:14px}
+    .rec-card{
+      border: 1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.86);
+      border-radius: 16px;
+      padding: 14px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      min-height: 94px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .rec-card:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.18); box-shadow: 0 14px 30px rgba(31,41,55,.10)}
+    .rec-icon{
+      width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(37,99,235,.10));
+      color: rgba(154,52,18,.98);
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .rec-icon img{width:100%;height:100%;object-fit:cover;display:block}
+    .rec-icon svg{width:22px;height:22px}
+    .rec-text{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .rec-name{font-weight:980;font-size:13px;color: rgba(31,41,55,.92);line-height:1.2}
+    .rec-sub{font-size:12px;color: rgba(75,85,99,.92);white-space:normal;overflow:visible;line-height:1.35}
+    .rec-hint{margin-top:10px;font-size:12px;color: rgba(75,85,99,.92)}
+
+    .layout{display:grid;grid-template-columns: 1fr 360px;gap:18px;margin-top:12px}
+    .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling: touch;gap:8px;padding:10px 12px;border-top:1px solid rgba(31,41,55,.12);background: rgba(255,255,255,.86)}
+    .tab{
+      padding:8px 10px;border-radius:999px;border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.76);color: rgba(31,41,55,.84);
+      font-size:12px;white-space:nowrap;cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .tab:hover{transform: translateY(-1px); border-color: rgba(249,115,22,.26)}
+    .tab.active{background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.18); color: rgba(31,41,55,.92)}
+    .cat-quick{display:flex;gap:10px;padding: 10px 12px 12px;border-top: 1px solid rgba(31,41,55,.12);overflow-x:auto;-webkit-overflow-scrolling: touch;background: rgba(255,255,255,.84)}
+    .cat-btn{
+      border: 1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.80);
+      border-radius: 16px;
+      padding: 9px 10px 10px;
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+      cursor:pointer;user-select:none;min-width: 92px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .cat-btn:hover{transform: translateY(-2px); border-color: rgba(20,184,166,.22); box-shadow: 0 14px 30px rgba(31,41,55,.10)}
+    .cat-btn.active{border-color: rgba(37,99,235,.18); box-shadow: 0 14px 30px rgba(37,99,235,.10)}
+    .cat-ico{
+      width: 34px; height: 34px;border-radius: 14px;display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(37,99,235,.10));
+      color: rgba(154,52,18,.98)
+    }
+    .cat-name{font-size:12px; color: rgba(31,41,55,.82); text-align:center; line-height:1.2}
+    .grid{display:grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap:12px;padding:14px 16px 16px;border-top:1px solid rgba(31,41,55,.12);background: rgba(255,255,255,.84)}
+    .card{
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.90);
+      border-radius: var(--radius);
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 160px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(249,115,22,.18); box-shadow: 0 14px 26px rgba(31,41,55,.10)}
+    .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .card-title{font-weight:980;font-size:13.5px;margin:0}
+    .card-desc{margin:0;color: rgba(107,114,128,.92);font-size:12.5px;line-height:1.65}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.78);
+      color: rgba(31,41,55,.72);
+    }
+    .card-actions{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+    .mini{
+      padding:8px 10px;border-radius:999px;border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.78);color: rgba(31,41,55,.90);
+      font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .mini:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.18); background: rgba(255,255,255,.92)}
+    .mini.primary{background: rgba(249,115,22,.14); border-color: rgba(249,115,22,.20); color: rgba(154,52,18,.98)}
+    .star{
+      width:34px;height:34px;border-radius:999px;border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.78);
+      cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+      transition: border-color .12s ease, background .12s ease;
+    }
+    .star[aria-pressed="true"]{border-color: rgba(37,99,235,.20); background: rgba(37,99,235,.10)}
+
+    .inline-ad{grid-column: 1 / -1; border-radius: var(--radius); overflow:hidden}
+    .ad-slot{
+      padding: 12px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(31,41,55,.12);
+      border-radius: var(--radius);
+    }
+    .ad-title{font-weight:980}
+    .ad-desc{margin-top:6px;color: rgba(107,114,128,.92);font-size:12.5px;line-height:1.65}
+
+    .rightcol{display:flex;flex-direction:column;gap:12px}
+    .badge{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid rgba(249,115,22,.20);background: rgba(249,115,22,.14);color: rgba(154,52,18,.98)}
+    .muted{color: rgba(107,114,128,.92)}
+    .divider{width:1px;height:12px;background: rgba(31,41,55,.12)}
+    .foot{margin:18px 0 30px;padding:14px 16px;border-top:1px solid rgba(31,41,55,.12);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background: rgba(255,255,255,.84)}
+    .foot a{color:rgba(31,41,55,.78)}
+    .foot a:hover{color:rgba(31,41,55,.92)}
+
+    .sections{display:grid;gap:12px;margin-top:14px}
+    .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .section-title{margin:0;font-size:14px;font-weight:980}
+    .section-sub{margin:4px 0 0;color: rgba(107,114,128,.92);font-size:12.5px;line-height:1.7}
+    .tmpl-grid{margin-top: 12px;display:grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap:12px}
+    .tmpl-card{
+      border:1px solid rgba(31,41,55,.12);
+      background: rgba(255,255,255,.90);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 170px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .tmpl-card:hover{transform: translateY(-2px); border-color: rgba(20,184,166,.18); box-shadow: 0 14px 28px rgba(31,41,55,.10)}
+    .tmpl-title{margin:0;font-weight:980;font-size:13px}
+    .tmpl-desc{margin:0;color: rgba(107,114,128,.92);font-size:12.5px;line-height:1.65}
+    .tmpl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      background: rgba(31,41,55,.92);
+      border: 1px solid rgba(31,41,55,.18);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.96);
+      box-shadow: var(--shadow2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 70;
+      max-width: calc(100vw - 24px);
+      text-align:center
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-6px)}
+    .float-cta{position: fixed;right: 18px;bottom: 18px;z-index: 65;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+    .fab{
+      border-radius: 999px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(249,115,22,1), rgba(239,68,68,.95));
+      color: #fff;
+      border: 1px solid rgba(249,115,22,.40);
+      box-shadow: 0 18px 44px rgba(249,115,22,.18);
+      cursor:pointer;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      font-weight:850;
+      transition: transform .12s ease;
+    }
+    .fab:hover{transform: translateY(-1px)}
+    .fab.secondary{
+      background: rgba(255,255,255,.86);
+      color: rgba(31,41,55,.90);
+      border-color: rgba(31,41,55,.12);
+      box-shadow: var(--shadow);
+      font-weight:700;
+    }
+
+    @media (max-width: 980px){.layout{grid-template-columns: 1fr}.rightcol{order:-1}.brand{min-width:0}.nav{justify-content:flex-start}}
+    @media (max-width: 980px){.quick-tools{grid-template-columns: repeat(4, minmax(0, 1fr))}.rec-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}.tmpl-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}}
+    @media (max-width: 860px){.grid{grid-template-columns: repeat(2, minmax(0, 1fr))}}
+    @media (max-width: 720px){.rec-grid{grid-template-columns: repeat(1, minmax(0, 1fr))}}
+    @media (max-width: 560px){.topbar-inner{flex-wrap:wrap}.brand{width:100%}.nav{width:100%;justify-content:flex-start}.actions{width:100%;justify-content:flex-end}.grid{grid-template-columns: 1fr}.float-cta{right: 12px; bottom: 12px}.hero-title{font-size:22px}.quick-tools{grid-template-columns: repeat(2, minmax(0, 1fr))}.tmpl-grid{grid-template-columns: 1fr}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title">电商带货工具导航</div>
+          <div class="brand-sub">选品 · 卖点 · 详情页 · 投放素材</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="页面导航">
+        <a href="#tools" data-event="ec1_nav_tools">工具库</a>
+        <a href="#ec1-prompts" data-event="ec1_nav_prompts">提示词</a>
+        <a href="#ec1-sop" data-event="ec1_nav_sop">带货SOP</a>
+        <a href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_nav_1bgp">部署推荐</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn ghost" id="showFavs" type="button" data-event="ec1_nav_favs">只看收藏</button>
+        <button class="btn primary" id="submitTool" type="button" data-event="ec1_nav_host">部署选型</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="搜索区域">
+      <div class="hero-inner">
+        <h1 class="hero-title">国内电商带货 · 工具导航</h1>
+        <div class="hero-sub">选品→卖点→详情页→投放素材：把“能卖”的链路跑顺，减少拍脑袋。</div>
+
+        <div class="searchbar" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" opacity=".95"/>
+            <path d="M16.2 16.2 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+          </svg>
+          <input id="q" type="text" autocomplete="off" placeholder="搜索：选品 / 竞品 / 卖点 / 详情页 / 千川 / 素材 / 话术 …" />
+        </div>
+
+        <div class="statrow" aria-label="统计信息">
+          <span class="chip">当前分类：<b id="activeCat">全部</b></span>
+          <span class="chip">匹配：<b id="count">0</b></span>
+          <span class="chip">分类：<b id="catCount">0</b></span>
+          <span class="chip">工具：<b id="toolCount">0</b></span>
+          <span class="chip">收藏：<b id="favCount">0</b> <i>★</i></span>
+        </div>
+
+        <div class="quicklinks" aria-label="快捷入口">
+          <a href="#ec1-prompts" data-event="ec1_hero_prompts">提示词</a>
+          <a href="#ec1-sop" data-event="ec1_hero_sop">带货SOP</a>
+          <a href="#tools" data-event="ec1_hero_tools">工具库</a>
+          <a href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_hero_1bgp">1bgp 服务器</a>
+        </div>
+
+        <div class="quick-tools" id="quickTools" aria-label="快捷任务"></div>
+      </div>
+    </section>
+
+    <section class="panel recommend" aria-label="推荐与最近">
+      <div class="recommend-head">
+        <div class="recommend-left">
+          <div class="recommend-tabs" role="tablist" aria-label="推荐切换">
+            <button class="seg active" type="button" data-rec="recommend" data-event="ec1_rec_tab_recommend" aria-selected="true">高频入口</button>
+            <button class="seg" type="button" data-rec="recent" data-event="ec1_rec_tab_recent" aria-selected="false">最近打开</button>
+          </div>
+          <div class="recommend-desc" id="recommendDesc">偏带货链路：选品/卖点/详情页/投放与素材。</div>
+        </div>
+        <span class="badge">精选</span>
+      </div>
+      <div class="recommend-body">
+        <div class="rec-grid" id="recommendGrid" aria-label="推荐工具列表"></div>
+        <div class="rec-hint" id="recommendHint" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="layout anchor" id="tools">
+      <section class="panel" aria-label="工具列表">
+        <div class="tabs" id="tabs" role="tablist" aria-label="分类筛选"></div>
+        <div class="cat-quick" id="catQuick" aria-label="分类快捷"></div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+
+        <div class="foot">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="muted">© <span id="year"></span> 电商带货工具导航</span>
+            <span class="divider" aria-hidden="true"></span>
+            <a href="#" id="openDisclaimer" data-event="ec1_open_disclaimer">使用说明</a>
+            <span class="divider" aria-hidden="true"></span>
+            <a href="#" id="openPrivacy" data-event="ec1_open_privacy">隐私说明</a>
+          </div>
+          <div class="muted">数据/外链仅供参考，请自行判断与合规使用。</div>
+        </div>
+      </section>
+
+      <aside class="rightcol" aria-label="侧栏">
+        <section class="panel pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-weight:980">1bgp.com 部署推荐</div>
+              <div class="muted" style="font-size:12px;margin-top:4px">适合部署选品库/素材库/投放看板</div>
+            </div>
+            <span class="badge">合作</span>
+          </div>
+          <div class="muted" style="font-size:12.5px;margin-top:10px;line-height:1.7">
+            适合：选品库、素材管理、团队知识库、数据看板与自动化任务。云/物理机可选，按需扩容。
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_cta_1bgp_primary">查看方案</a>
+            <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_cta_1bgp_secondary">进入官网</a>
+          </div>
+        </section>
+
+        <section class="panel pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-weight:980">带货四件套</div>
+              <div class="muted" style="font-size:12px;margin-top:4px">选品 → 卖点 → 页面 → 投放</div>
+            </div>
+            <span class="badge">建议</span>
+          </div>
+          <div class="muted" style="font-size:12.5px;margin-top:10px;line-height:1.7">
+            先做“能卖的证据”（人群/需求/价格带/竞品），再写“可转化的表达”（标题、利益点、证据、承诺与风险说明）。
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="sections">
+      <section class="panel pad anchor" id="ec1-prompts" aria-label="提示词">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">提示词（选品/卖点/详情页/素材）</h2>
+            <p class="section-sub">把信息补齐：人群、场景、价格带、竞品、证据与合规边界，输出更稳定。</p>
+          </div>
+        </div>
+        <div class="tmpl-grid" id="tmplGrid" aria-label="提示词卡片"></div>
+      </section>
+
+      <section class="panel pad anchor" id="ec1-sop" aria-label="带货SOP">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">带货SOP（可复用）</h2>
+            <p class="section-sub">从选品到投放的固定步骤：减少返工，提高复利。</p>
+          </div>
+        </div>
+        <div class="tmpl-grid" id="sopGrid" aria-label="SOP卡片"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="float-cta">
+    <a class="fab" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_fab_1bgp">打开 1bgp 官网</a>
+    <button class="fab secondary" id="fabTop" type="button" data-event="ec1_fab_top">回到顶部</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LS_KEY = "ecomcn1:favs";
+    const REC_KEY = "ecomcn1:recent";
+
+    const tools = [
+      { name: "抖音电商", desc: "抖音电商官方入口（商家/达人/服务）。", url: "https://www.douyinec.com", cat: "平台/入口", tags: ["抖音","电商","官方"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.douyinec.com&v=13" },
+      { name: "巨量引擎", desc: "投放与营销平台入口（含千川相关）。", url: "https://e.juliangyinqing.com", cat: "平台/入口", tags: ["投放","巨量","千川"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fe.juliangyinqing.com&v=13" },
+      { name: "淘宝联盟", desc: "淘宝客/推广入口（选品与推广链接）。", url: "https://pub.alimama.com", cat: "平台/入口", tags: ["淘宝客","推广","联盟"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fpub.alimama.com&v=13" },
+      { name: "京东联盟", desc: "京东推广联盟入口。", url: "https://union.jd.com", cat: "平台/入口", tags: ["京东","联盟","推广"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Funion.jd.com&v=13" },
+      { name: "1688", desc: "国内供应链与货源平台，适合找源头工厂与比价。", url: "https://www.1688.com", cat: "选品/供应链", tags: ["货源","工厂","比价"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.1688.com&v=13" },
+      { name: "淘宝", desc: "竞品参考与价格带观察。", url: "https://www.taobao.com", cat: "选品/供应链", tags: ["竞品","价格带","评论"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.taobao.com&v=13" },
+      { name: "京东", desc: "竞品参考（评价、参数、服务承诺）。", url: "https://www.jd.com", cat: "选品/供应链", tags: ["竞品","评价","参数"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.jd.com&v=13" },
+      { name: "拼多多", desc: "价格带与爆款观察（不同人群侧重点）。", url: "https://www.pinduoduo.com", cat: "选品/供应链", tags: ["价格","爆款","人群"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.pinduoduo.com&v=13" },
+
+      { name: "蝉妈妈", desc: "带货数据与直播短视频分析（第三方）。", url: "https://www.chanmama.com", cat: "数据/洞察", tags: ["数据","带货","分析"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.chanmama.com&v=13" },
+      { name: "飞瓜数据", desc: "短视频/直播/电商数据分析（第三方）。", url: "https://www.feigua.cn", cat: "数据/洞察", tags: ["数据","直播","短视频"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.feigua.cn&v=13" },
+      { name: "巨量创意", desc: "创意素材与灵感参考入口（巨量体系）。", url: "https://cc.oceanengine.com", cat: "投放/素材", tags: ["创意","素材","参考"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcc.oceanengine.com&v=13" },
+      { name: "巨量算数", desc: "内容趋势与热度洞察（巨量体系）。", url: "https://trendinsight.oceanengine.com", cat: "数据/洞察", tags: ["趋势","热度","洞察"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftrendinsight.oceanengine.com&v=13" },
+      { name: "微信指数", desc: "关键词热度观察（趋势参考）。", url: "https://index.weixin.qq.com", cat: "数据/洞察", tags: ["热度","关键词","趋势"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Findex.weixin.qq.com&v=13" },
+      { name: "百度指数", desc: "关键词热度与趋势参考。", url: "https://index.baidu.com", cat: "数据/洞察", tags: ["热度","趋势","关键词"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Findex.baidu.com&v=13" },
+
+      { name: "ChatGPT", desc: "卖点提炼、标题改写、脚本与结构化输出。", url: "https://chat.openai.com", cat: "AI/写作", tags: ["卖点","脚本","结构"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fchat.openai.com&v=13" },
+      { name: "Kimi", desc: "长文阅读与总结，适合竞品评价/用户痛点归纳。", url: "https://kimi.moonshot.cn", cat: "AI/写作", tags: ["长文","总结","中文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fkimi.moonshot.cn&v=13" },
+      { name: "豆包", desc: "日常文案生成与改写入口。", url: "https://www.doubao.com", cat: "AI/写作", tags: ["中文","改写","文案"], icon: "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/web/static/image/OnboardingAvatar.bb1504ee.webp" },
+      { name: "通义千问", desc: "通用对话与创作助手，适合结构化写作。", url: "https://tongyi.aliyun.com", cat: "AI/写作", tags: ["中文","结构化","写作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftongyi.aliyun.com&v=13" },
+      { name: "文心一言", desc: "中文写作与问答入口。", url: "https://yiyan.baidu.com", cat: "AI/写作", tags: ["中文","写作","问答"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fyiyan.baidu.com&v=13" },
+      { name: "DeepSeek", desc: "推理与结构化能力强，适合拆解人群与竞品。", url: "https://chat.deepseek.com", cat: "AI/写作", tags: ["推理","拆解","结构"], icon: "https://www.aig123.com/wp-content/uploads/2024/05/deepseek.png" },
+
+      { name: "Canva", desc: "投放素材模板化设计，适合多尺寸批量出图。", url: "https://www.canva.com", cat: "投放/素材", tags: ["模板","出图","多尺寸"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.canva.com&v=13" },
+      { name: "CapCut剪映", desc: "短视频剪辑与模板，适合素材生产。", url: "https://www.capcut.cn", cat: "投放/素材", tags: ["剪辑","短视频","模板"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.capcut.cn&v=13" },
+      { name: "Remove.bg", desc: "一键去背景抠图，适合商品图处理。", url: "https://www.remove.bg", cat: "投放/素材", tags: ["抠图","去背景","快"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.remove.bg&v=13" },
+      { name: "TinyPNG", desc: "图片压缩工具，适合投放素材减体积。", url: "https://tinypng.com", cat: "投放/素材", tags: ["压缩","发布","体积"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ftinypng.com&v=13" }
+    ];
+
+    const quickTools = [
+      { name: "选品", q: "选品 价格带 竞品", cat: "选品/供应链" },
+      { name: "拆人群", q: "人群 画像 场景", cat: "数据/洞察" },
+      { name: "提卖点", q: "卖点 提炼 证据", cat: "AI/写作" },
+      { name: "写详情页", q: "详情页 结构 文案", cat: "AI/写作" },
+      { name: "写标题", q: "标题 关键词 权益", cat: "AI/写作" },
+      { name: "做素材", q: "素材 多尺寸 模板", cat: "投放/素材" },
+      { name: "投放参考", q: "投放 创意 素材", cat: "投放/素材" },
+      { name: "看数据", q: "数据 带货 直播", cat: "数据/洞察" }
+    ];
+
+    const promptCards = [
+      {
+        title: "选品打分（可落地）",
+        tags: ["选品","打分","风控"],
+        desc: "把选品从“感觉”变成“可打分的标准”。",
+        text: `你是电商带货操盘手。请为以下商品做选品打分（1-5分）并给建议：\n- 需求强度（痛点/场景）\n- 价格带与毛利空间\n- 竞品强度（头部/同款多不多）\n- 复购与口碑风险\n- 供应链稳定性（交期/售后）\n- 合规风险（功效/夸大/敏感词）\n输出：总分 + 是否建议上架 + 3条优化方向。\n商品信息：<<<标题/价位/成本/人群/平台>>>`
+      },
+      {
+        title: "竞品拆解（评论挖痛点）",
+        tags: ["竞品","评论","痛点"],
+        desc: "从差评/中评里挖“真实需求”。",
+        text: `请根据以下竞品评论/评价截图文字，输出：\n1) 用户购买动机（3-5条）\n2) 高频痛点（按出现频次排序）\n3) 可转化卖点（对应痛点的解决方案）\n4) 需要规避的承诺与风险表达\n评论内容：<<<在此粘贴>>>`
+      },
+      {
+        title: "卖点提炼（证据链）",
+        tags: ["卖点","证据","结构"],
+        desc: "卖点=利益点+证据+适用人群。",
+        text: `请把以下产品信息提炼成卖点卡片（8张），每张包含：\n- 卖点标题（不超过10字）\n- 利益点（1句）\n- 证据（参数/对比/场景/评价）\n- 适用人群与禁用人群\n产品信息：<<<在此粘贴>>>`
+      },
+      {
+        title: "详情页结构（可上架）",
+        tags: ["详情页","结构","转化"],
+        desc: "把详情页写成模块化结构。",
+        text: `请为“<<<品类>>>”生成详情页结构，包含：\n- 首屏（核心卖点+人群+场景）\n- 痛点→解决方案\n- 参数与对比\n- 真实场景/使用方法\n- 保障（售后/发货/服务）\n- FAQ（5条）\n并为每个模块输出示例文案（可直接贴）。`
+      },
+      {
+        title: "标题与关键词（合规版）",
+        tags: ["标题","关键词","合规"],
+        desc: "把关键词放对位置，避免夸大与敏感词。",
+        text: `请为产品“<<<产品名>>>”生成：\n- 标题10条（不同结构：卖点前置/人群前置/场景前置）\n- 关键词20个（按：人群/场景/属性/规格/痛点）分类\n- 风险词替换建议（避免夸大/绝对化）\n产品信息：<<<卖点/规格/人群/价位>>>`
+      },
+      {
+        title: "投放素材脚本（3秒抓人）",
+        tags: ["投放","脚本","前三秒"],
+        desc: "短视频/图文投放的结构模板。",
+        text: `请为“<<<产品>>>”输出投放素材脚本：\n- 3秒钩子（3条）\n- 问题放大→解决方案→证据→利益点→CTA\n- 口播稿（15秒/30秒各1版）\n- 镜头拆解（每镜头：画面/字幕/节奏）\n- 素材清单（需要拍什么）\n约束：<<<人群/平台/预算>>>`
+      },
+      {
+        title: "投放创意矩阵（可批量）",
+        tags: ["投放","矩阵","批量"],
+        desc: "用矩阵做AB测试，不靠运气。",
+        text: `请为产品输出创意矩阵（至少12条）：\n维度：人群（3类）× 场景（2类）× 表达（2类）\n每条给：标题/卖点句/证据点/画面建议/CTA。\n产品信息：<<<在此粘贴>>>`
+      },
+      {
+        title: "价格与利益点（不降价也能卖）",
+        tags: ["价格","权益","策略"],
+        desc: "把价格写成“更值”的表达。",
+        text: `请为“<<<产品>>>”输出价格与权益表达：\n- 价值锚点（对比/用量/耐用）\n- 权益组合（赠品/保障/服务）\n- 适合的促销话术（5条）\n- 不建议的表达（3条）\n约束：<<<成本/毛利/平台规则>>>`
+      }
+    ];
+
+    const sopCards = [
+      {
+        title: "选品SOP（1小时出结论）",
+        tags: ["选品","流程","结论"],
+        desc: "快速判断：能不能卖、卖给谁、怎么卖。",
+        text: `步骤：\n1) 确定人群与场景\n2) 价格带与毛利空间\n3) 竞品对比（TOP3）\n4) 评论挖痛点（差评优先）\n5) 卖点卡片（8张）\n输出：是否上架 + 卖点与素材方向。`
+      },
+      {
+        title: "详情页SOP（模块化）",
+        tags: ["详情页","模块","复用"],
+        desc: "同类品用同一结构，换内容就能上新。",
+        text: `步骤：\n1) 首屏一句话（人群+痛点+解决）\n2) 卖点展开（3-5个）\n3) 参数与对比\n4) 场景与使用方法\n5) 保障与FAQ\n输出：可复用模板 + 文案占位。`
+      },
+      {
+        title: "投放素材SOP（批量出图/视频）",
+        tags: ["投放","素材","批量"],
+        desc: "先做矩阵，再做AB测试。",
+        text: `步骤：\n1) 确定3秒钩子与主张\n2) 做创意矩阵（12条）\n3) 每条只改一个变量\n4) 上线监控（CTR/CVR/ROI）\n5) 胜者放大，败者淘汰\n输出：素材包与命名规范。`
+      },
+      {
+        title: "复盘SOP（把经验变资产）",
+        tags: ["复盘","指标","沉淀"],
+        desc: "每一轮投放都能沉淀出可复用打法。",
+        text: `步骤：\n1) 复盘指标：点击/转化/客单/退货\n2) 拆因：人群/素材/落地页/价格\n3) 结论：3条能复用的规则\n4) 下轮实验：变量与假设\n输出：复盘表 + 下一轮实验计划。`
+      }
+    ];
+
+    const state = { activeCat: "全部", q: "", favOnly: false, favs: new Set() };
+    const els = {
+      q: document.getElementById("q"),
+      recommendGrid: document.getElementById("recommendGrid"),
+      recommendDesc: document.getElementById("recommendDesc"),
+      recommendHint: document.getElementById("recommendHint"),
+      tabs: document.getElementById("tabs"),
+      catQuick: document.getElementById("catQuick"),
+      grid: document.getElementById("grid"),
+      tmplGrid: document.getElementById("tmplGrid"),
+      sopGrid: document.getElementById("sopGrid"),
+      activeCat: document.getElementById("activeCat"),
+      count: document.getElementById("count"),
+      catCount: document.getElementById("catCount"),
+      toolCount: document.getElementById("toolCount"),
+      favCount: document.getElementById("favCount"),
+      showFavs: document.getElementById("showFavs"),
+      year: document.getElementById("year"),
+      toast: document.getElementById("toast"),
+      fabTop: document.getElementById("fabTop"),
+      submitTool: document.getElementById("submitTool"),
+      openDisclaimer: document.getElementById("openDisclaimer"),
+      openPrivacy: document.getElementById("openPrivacy"),
+      quickTools: document.getElementById("quickTools")
+    };
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    function normalize(s){return (s || "").toLowerCase().trim();}
+    function toast(msg){
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => els.toast.classList.remove("show"), 1600);
+    }
+    function track(node){
+      const ev = node?.dataset?.event;
+      if(!ev) return;
+      window.__events = window.__events || [];
+      window.__events.push({ event: ev, ts: Date.now() });
+    }
+    function getCategories(items){
+      const set = new Set(items.map(x => x.cat));
+      return ["全部", ...Array.from(set).sort((a,b)=>a.localeCompare(b,"zh-Hans-CN"))];
+    }
+    function matchesQuery(item, q){
+      if(!q) return true;
+      const hay = [item.name, item.desc, item.cat, ...(item.tags || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+    function shouldShow(item){
+      if(state.activeCat !== "全部" && item.cat !== state.activeCat) return false;
+      if(state.favOnly && !state.favs.has(item.name)) return false;
+      if(!matchesQuery(item, state.q)) return false;
+      return true;
+    }
+
+    function saveFavs(){
+      localStorage.setItem(LS_KEY, JSON.stringify(Array.from(state.favs)));
+      updateCounts();
+    }
+    function loadFavs(){
+      try{
+        const raw = localStorage.getItem(LS_KEY);
+        if(!raw) return;
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) state.favs = new Set(arr);
+      }catch(_){}
+    }
+    function loadRecents(){
+      try{
+        const raw = localStorage.getItem(REC_KEY);
+        if(!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr.filter(Boolean) : [];
+      }catch(_){return [];}
+    }
+    function saveRecents(list){
+      try{localStorage.setItem(REC_KEY, JSON.stringify(list.slice(0, 12)))}catch(_){}
+    }
+    function pushRecent(name){
+      if(!name) return;
+      const list = loadRecents();
+      const next = [name, ...list.filter(x => x !== name)].slice(0, 12);
+      saveRecents(next);
+    }
+
+    function iconSvg(cat){
+      const common = {
+        "平台/入口": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h5l2 2h9v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        "选品/供应链": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h10v10H7V7Z" stroke="currentColor" stroke-width="2"/><path d="M4 10h3m10 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "数据/洞察": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 20v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "AI/写作": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M9 8h8M9 12h8M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "投放/素材": `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2"/><path d="M8 14l2-2 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      };
+      return common[cat] || `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    function toolIconSvg(name){
+      const map = {
+        "抖音电商": iconSvg("平台/入口"),
+        "巨量引擎": iconSvg("平台/入口"),
+        "淘宝联盟": iconSvg("平台/入口"),
+        "京东联盟": iconSvg("平台/入口"),
+        "1688": iconSvg("选品/供应链"),
+        "淘宝": iconSvg("选品/供应链"),
+        "京东": iconSvg("选品/供应链"),
+        "拼多多": iconSvg("选品/供应链"),
+        "蝉妈妈": iconSvg("数据/洞察"),
+        "飞瓜数据": iconSvg("数据/洞察"),
+        "巨量创意": iconSvg("投放/素材"),
+        "巨量算数": iconSvg("数据/洞察"),
+        "微信指数": iconSvg("数据/洞察"),
+        "百度指数": iconSvg("数据/洞察"),
+        "ChatGPT": iconSvg("AI/写作"),
+        "Kimi": iconSvg("AI/写作"),
+        "豆包": iconSvg("AI/写作"),
+        "通义千问": iconSvg("AI/写作"),
+        "文心一言": iconSvg("AI/写作"),
+        "DeepSeek": iconSvg("AI/写作"),
+        "Canva": iconSvg("投放/素材"),
+        "CapCut剪映": iconSvg("投放/素材"),
+        "Remove.bg": iconSvg("投放/素材"),
+        "TinyPNG": iconSvg("投放/素材")
+      };
+      return map[name] || iconSvg("AI/写作");
+    }
+
+    function toolIconHtml(tool){
+      if(tool?.icon){
+        return `<img src="${escapeHtml(tool.icon)}" alt="${escapeHtml(tool.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-icon-name="${escapeHtml(tool.name)}" />`;
+      }
+      return toolIconSvg(tool?.name || "");
+    }
+
+    function attachIconFallback(root){
+      if(!root) return;
+      root.querySelectorAll('img[data-icon-name]').forEach(img => {
+        img.addEventListener("error", () => {
+          const name = img.getAttribute("data-icon-name") || "";
+          const wrap = img.parentElement;
+          if(!wrap) return;
+          wrap.innerHTML = toolIconSvg(name);
+        }, { once: true });
+      });
+    }
+
+    function updateCounts(filtered){
+      const categories = getCategories(tools);
+      els.catCount.textContent = String(Math.max(0, categories.length - 1));
+      els.toolCount.textContent = String(tools.length);
+      els.favCount.textContent = String(state.favs.size);
+      if(typeof filtered === "number") els.count.textContent = String(filtered);
+      els.activeCat.textContent = state.activeCat;
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("已复制");
+      }catch(_){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast("已复制");
+      }
+    }
+
+    function renderCards(list, root, evPrefix){
+      if(!root) return;
+      root.innerHTML = list.map((x) => `
+        <article class="tmpl-card">
+          <h3 class="tmpl-title">${escapeHtml(x.title)}</h3>
+          <p class="tmpl-desc">${escapeHtml(x.desc)}</p>
+          <div class="tags">
+            ${(x.tags || []).slice(0,4).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="tmpl-actions">
+            <button class="mini primary" type="button" data-copy="${escapeHtml(x.text)}" data-event="${evPrefix}_copy">复制模板</button>
+            <button class="mini" type="button" data-fill="${escapeHtml(x.title)}" data-event="${evPrefix}_use">用于搜索</button>
+          </div>
+        </article>
+      `).join("");
+      root.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const text = e.currentTarget.getAttribute("data-copy") || "";
+          copyText(text);
+        });
+      });
+      root.querySelectorAll("[data-fill]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const q = e.currentTarget.getAttribute("data-fill") || "";
+          els.q.value = q;
+          state.q = normalize(q);
+          renderGrid();
+          toast("已填入搜索框");
+        });
+      });
+    }
+
+    function renderQuickTools(){
+      if(!els.quickTools) return;
+      els.quickTools.innerHTML = quickTools.map(x => `
+        <button class="quick-tool" type="button" data-qt="1" data-cat="${escapeHtml(x.cat)}" data-q="${escapeHtml(x.q)}" data-event="ec1_quick_${escapeHtml(x.name)}" aria-label="${escapeHtml(x.name)}">
+          <span class="qt-ico">${iconSvg(x.cat)}</span>
+          <span class="qt-name">${escapeHtml(x.name)}</span>
+        </button>
+      `).join("");
+      els.quickTools.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qt]");
+        if(!btn) return;
+        track(btn);
+        const cat = btn.getAttribute("data-cat") || "";
+        const q = btn.getAttribute("data-q") || "";
+        if(cat) state.activeCat = cat;
+        if(typeof q === "string") { state.q = normalize(q); els.q.value = q; }
+        renderTabs();
+        renderCatQuick();
+        renderGrid();
+        toast("已应用快捷筛选");
+      });
+    }
+
+    function renderTabs(){
+      const categories = getCategories(tools);
+      els.tabs.innerHTML = categories.map(cat => {
+        const active = cat === state.activeCat ? "active" : "";
+        return `<button class="tab ${active}" type="button" role="tab" aria-selected="${active ? "true" : "false"}" data-cat="${escapeHtml(cat)}" data-event="ec1_tab_${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join("");
+    }
+
+    function renderCatQuick(){
+      if(!els.catQuick) return;
+      const categories = getCategories(tools).filter(x => x !== "全部");
+      const list = categories.slice(0, 16);
+      els.catQuick.innerHTML = list.map(cat => {
+        const active = cat === state.activeCat ? "active" : "";
+        return `
+          <button class="cat-btn ${active}" type="button" data-cat="${escapeHtml(cat)}" data-event="ec1_cat_${escapeHtml(cat)}" aria-label="${escapeHtml(cat)}">
+            <span class="cat-ico">${iconSvg(cat)}</span>
+            <span class="cat-name">${escapeHtml(cat)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderRecommend(mode){
+      const prefer = [
+        "抖音电商","巨量引擎","巨量创意","巨量算数",
+        "1688","淘宝","拼多多","蝉妈妈","飞瓜数据",
+        "ChatGPT","DeepSeek","Kimi","Canva","CapCut剪映"
+      ];
+      let list = [];
+      if(mode === "recent"){
+        const recentNames = loadRecents();
+        list = recentNames.map(n => tools.find(t => t.name === n)).filter(Boolean);
+        els.recommendDesc.textContent = "你最近点过的入口（本地记录，不上传）。";
+        els.recommendHint.textContent = list.length ? "" : "暂无最近使用记录。点击下方工具后，这里会出现。";
+      }else{
+        const picked = [];
+        for(const n of prefer){
+          const t = tools.find(x => x.name === n);
+          if(t) picked.push(t);
+        }
+        for(const t of tools){
+          if(!picked.some(x => x.name === t.name)) picked.push(t);
+        }
+        list = picked.slice(0, 12);
+        els.recommendDesc.textContent = "带货高频入口（置顶）。更多工具在下方分类列表。";
+        els.recommendHint.textContent = "";
+      }
+      els.recommendGrid.innerHTML = list.map(t => `
+        <a class="rec-card" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" data-event="ec1_rec_open_${escapeHtml(t.name)}" data-tool="${escapeHtml(t.name)}" aria-label="${escapeHtml(t.name)}">
+          <span class="rec-icon">${toolIconHtml(t)}</span>
+          <span class="rec-text">
+            <span class="rec-name">${escapeHtml(t.name)}</span>
+            <span class="rec-sub">${escapeHtml(t.desc || "")}</span>
+          </span>
+        </a>
+      `).join("");
+      attachIconFallback(els.recommendGrid);
+      els.recommendGrid.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-tool") || "";
+          pushRecent(name);
+        });
+      });
+    }
+
+    function renderInlineAd(){
+      return `
+        <div class="inline-ad">
+          <div class="ad-slot" role="region" aria-label="信息流推荐">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div class="ad-title">信息流推荐：1bgp.com 服务器</div>
+              <span class="badge">合作</span>
+            </div>
+            <div class="ad-desc">适合部署选品库、素材管理、投放看板与自动化任务。云/物理机可选，按需扩容。</div>
+            <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_ad_feed_primary">查看配置</a>
+              <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_ad_feed_secondary">进入官网</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid(){
+      const list = tools.filter(shouldShow);
+      updateCounts(list.length);
+
+      if(list.length === 0){
+        els.grid.innerHTML = `
+          <div class="card" style="grid-column:1 / -1">
+            <div class="card-title">没有匹配结果</div>
+            <p class="card-desc">尝试更换分类或减少关键词，或取消“只看收藏”。</p>
+            <div class="card-actions">
+              <button class="mini primary" type="button" id="resetFilters" data-event="ec1_reset_filters">重置筛选</button>
+              <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ec1_cta_from_empty">看看部署方案</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("resetFilters").addEventListener("click", (e) => {
+          track(e.currentTarget);
+          state.activeCat = "全部";
+          state.q = "";
+          state.favOnly = false;
+          els.q.value = "";
+          els.showFavs.textContent = "只看收藏";
+          renderTabs();
+          renderCatQuick();
+          renderGrid();
+          toast("已重置筛选");
+        });
+        return;
+      }
+
+      const nodes = [];
+      const insertAt = Math.min(8, list.length);
+      list.forEach((item, idx) => {
+        if(idx === insertAt) nodes.push(renderInlineAd());
+        const fav = state.favs.has(item.name);
+        nodes.push(`
+          <article class="card" data-name="${escapeHtml(item.name)}" data-cat="${escapeHtml(item.cat)}">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">${escapeHtml(item.name)}</h3>
+                <p class="card-desc">${escapeHtml(item.desc)}</p>
+              </div>
+              <button class="star" type="button" aria-label="收藏" aria-pressed="${fav ? "true" : "false"}" data-fav="${escapeHtml(item.name)}" data-event="ec1_fav_toggle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 17.3 6.2 20.6l1.1-6.6L2.6 9.7l6.6-1 2.8-6 2.8 6 6.6 1-4.7 4.3 1.1 6.6L12 17.3Z" stroke="currentColor" stroke-width="2" opacity="${fav ? "1" : ".7"}" fill="${fav ? "rgba(37,99,235,.14)" : "transparent"}"/>
+                </svg>
+              </button>
+            </div>
+            <div class="tags">
+              <span class="tag">${escapeHtml(item.cat)}</span>
+              ${(item.tags || []).slice(0,3).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <a class="mini primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-event="ec1_tool_open" data-tool="${escapeHtml(item.name)}">访问</a>
+              <button class="mini" type="button" data-event="ec1_tool_copy" data-copy="${escapeHtml(item.name)}｜${escapeHtml(item.url)}">复制链接</button>
+            </div>
+          </article>
+        `);
+      });
+      els.grid.innerHTML = nodes.join("");
+
+      els.grid.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-fav");
+          if(!name) return;
+          if(state.favs.has(name)) state.favs.delete(name);
+          else state.favs.add(name);
+          saveFavs();
+          renderGrid();
+          toast(state.favs.has(name) ? "已收藏" : "已取消收藏");
+        });
+      });
+
+      els.grid.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const text = e.currentTarget.getAttribute("data-copy") || "";
+          copyText(text);
+        });
+      });
+
+      els.grid.querySelectorAll('a[data-event="ec1_tool_open"]').forEach(a => {
+        a.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const name = e.currentTarget.getAttribute("data-tool") || "";
+          pushRecent(name);
+        });
+      });
+
+      els.grid.querySelectorAll('[data-event^="ec1_ad_"]').forEach(a => {
+        a.addEventListener("click", (e) => track(e.currentTarget));
+      });
+    }
+
+    function setActiveCat(cat){
+      state.activeCat = cat;
+      renderTabs();
+      renderCatQuick();
+      renderGrid();
+    }
+
+    function init(){
+      loadFavs();
+      els.year.textContent = String(new Date().getFullYear());
+      renderQuickTools();
+      renderRecommend("recommend");
+      renderTabs();
+      renderCatQuick();
+      renderCards(promptCards, els.tmplGrid, "ec1_prompt");
+      renderCards(sopCards, els.sopGrid, "ec1_sop");
+      renderGrid();
+      updateCounts(tools.length);
+
+      const recTabs = document.querySelectorAll("[data-rec]");
+      recTabs.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          track(e.currentTarget);
+          const mode = e.currentTarget.getAttribute("data-rec") || "recommend";
+          recTabs.forEach(x => {
+            const active = x === e.currentTarget;
+            x.classList.toggle("active", active);
+            x.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderRecommend(mode);
+        });
+      });
+
+      els.q.addEventListener("input", () => {
+        state.q = normalize(els.q.value);
+        renderGrid();
+      });
+
+      els.tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if(!btn) return;
+        track(btn);
+        const cat = btn.getAttribute("data-cat");
+        if(!cat) return;
+        setActiveCat(cat);
+      });
+
+      if(els.catQuick){
+        els.catQuick.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cat]");
+          if(!btn) return;
+          track(btn);
+          const cat = btn.getAttribute("data-cat");
+          if(!cat) return;
+          setActiveCat(cat);
+        });
+      }
+
+      els.showFavs.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        state.favOnly = !state.favOnly;
+        els.showFavs.textContent = state.favOnly ? "显示全部" : "只看收藏";
+        renderGrid();
+        toast(state.favOnly ? "仅显示收藏" : "显示全部");
+      });
+
+      els.fabTop.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      els.submitTool.addEventListener("click", (e) => {
+        track(e.currentTarget);
+        window.open("https://www.1bgp.com/", "_blank", "noopener,noreferrer");
+      });
+
+      els.openDisclaimer.addEventListener("click", (e) => {
+        e.preventDefault();
+        track(e.currentTarget);
+        toast("使用说明：本站为电商带货工具入口整理，内容仅供参考；请遵守平台规则与广告法，避免夸大宣传。");
+      });
+
+      els.openPrivacy.addEventListener("click", (e) => {
+        e.preventDefault();
+        track(e.currentTarget);
+        toast("隐私说明：收藏/最近使用仅保存在你的浏览器本地，不会上传。");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
